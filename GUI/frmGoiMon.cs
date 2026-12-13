@@ -29,6 +29,7 @@ public partial class frmGoiMon : Form
         InitializeComponent();
 
         Theme.StyleGrid(dgvGioHang);
+        dgvGioHang.ColumnHeadersHeight = 50;   // đủ chỗ cho tiêu đề 2 dòng
         dgvGioHang.AutoGenerateColumns = false;
         Theme.AddColumn(dgvGioHang, nameof(ChiTietHoaDonDTO.TenSP), "Tên món", 150);
         Theme.AddColumn(dgvGioHang, nameof(ChiTietHoaDonDTO.SoLuong), "SL", 40, canPhai: true);
@@ -127,6 +128,13 @@ public partial class frmGoiMon : Form
         flpThucDon.Controls.Clear();
         foreach (var sp in ds) flpThucDon.Controls.Add(TaoThe(sp));
         flpThucDon.ResumeLayout();
+
+        // Chỉ cuộn dọc: ẩn thanh cuộn ngang thừa
+        flpThucDon.AutoScroll = false;
+        flpThucDon.HorizontalScroll.Maximum = 0;
+        flpThucDon.HorizontalScroll.Enabled = false;
+        flpThucDon.HorizontalScroll.Visible = false;
+        flpThucDon.AutoScroll = true;
     }
 
     /// <summary>Một thẻ món 142×212: ảnh, tên, giá, nút "+ Thêm".</summary>

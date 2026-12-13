@@ -19,6 +19,7 @@ public partial class frmDatBan : Form
     {
         InitializeComponent();
         Theme.StyleGrid(dgvDatBan);
+        dgvDatBan.ColumnHeadersHeight = 50;   // đủ chỗ cho tiêu đề 2 dòng
         TaoCot();
 
         var khuVuc = banBus.LayKhuVuc();
@@ -83,13 +84,13 @@ public partial class frmDatBan : Form
         {
             var o = new Button
             {
-                Size = new Size(92, 64),
-                Margin = new Padding(0, 0, 8, 8),
+                Size = new Size(96, 64),
+                Margin = new Padding(0, 0, 6, 8),
                 Text = $"{b.MaBan}\n{b.TrangThai}",
                 BackColor = Theme.MauTrangThaiBan(b.TrangThai),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 Cursor = Cursors.Hand,
                 Tag = b
             };

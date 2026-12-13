@@ -16,6 +16,7 @@ public partial class frmKho : Form
     {
         InitializeComponent();
         Theme.StyleGrid(dgvSanPham);
+        dgvSanPham.ColumnHeadersHeight = 50;   // đủ chỗ cho tiêu đề 2 dòng
         TaoCot();
 
         var loai = bus.LayLoai();
