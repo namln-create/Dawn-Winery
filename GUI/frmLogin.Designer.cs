@@ -61,7 +61,7 @@
             // 
             lblSlogan.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSlogan.ForeColor = Color.White;
-            lblSlogan.Location = new Point(0, 370);
+            lblSlogan.Location = new Point(0, 319);
             lblSlogan.Name = "lblSlogan";
             lblSlogan.Size = new Size(500, 40);
             lblSlogan.TabIndex = 0;
@@ -70,13 +70,13 @@
             // 
             // lblBrand
             // 
-            lblBrand.Font = new Font("Segoe UI", 60F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBrand.Font = new Font("Segoe UI", 49.8000031F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBrand.ForeColor = Color.FromArgb(243, 156, 74);
-            lblBrand.Location = new Point(0, 240);
+            lblBrand.Location = new Point(3, 199);
             lblBrand.Name = "lblBrand";
             lblBrand.Size = new Size(500, 120);
             lblBrand.TabIndex = 0;
-            lblBrand.Text = "DAWN";
+            lblBrand.Text = "D A W N";
             lblBrand.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pnlRight

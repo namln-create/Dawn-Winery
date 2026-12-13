@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BUS/BUS.csproj" Id="46812876-ac6e-40bf-8fee-5dc7a82c14d9" />
+  <Project Path="DAL/DAL.csproj" Id="b9a4ba36-96df-4bd4-850c-d20c7d8abcf2" />
+  <Project Path="DTO/DTO.csproj" Id="720faf1a-63c6-4658-ada5-f878f2b1f371" />
+  <Project Path="GUI/GUI.csproj" />
+</Solution>

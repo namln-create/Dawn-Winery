@@ -64,7 +64,7 @@
             btnDangXuat.FlatStyle = FlatStyle.Flat;
             btnDangXuat.Font = new Font("Segoe UI", 10.8F);
             btnDangXuat.ForeColor = Color.White;
-            btnDangXuat.Location = new Point(0, 340);
+            btnDangXuat.Location = new Point(0, 358);
             btnDangXuat.Name = "btnDangXuat";
             btnDangXuat.Padding = new Padding(20, 0, 0, 0);
             btnDangXuat.Size = new Size(220, 46);
@@ -82,7 +82,7 @@
             btnNhanVien.FlatStyle = FlatStyle.Flat;
             btnNhanVien.Font = new Font("Segoe UI", 10.8F);
             btnNhanVien.ForeColor = Color.White;
-            btnNhanVien.Location = new Point(0, 294);
+            btnNhanVien.Location = new Point(0, 312);
             btnNhanVien.Name = "btnNhanVien";
             btnNhanVien.Padding = new Padding(20, 0, 0, 0);
             btnNhanVien.Size = new Size(220, 46);
@@ -100,7 +100,7 @@
             btnKho.FlatStyle = FlatStyle.Flat;
             btnKho.Font = new Font("Segoe UI", 10.8F);
             btnKho.ForeColor = Color.White;
-            btnKho.Location = new Point(0, 248);
+            btnKho.Location = new Point(0, 266);
             btnKho.Name = "btnKho";
             btnKho.Padding = new Padding(20, 0, 0, 0);
             btnKho.Size = new Size(220, 46);
@@ -121,7 +121,7 @@
             btnGoiMon.Location = new Point(0, 202);
             btnGoiMon.Name = "btnGoiMon";
             btnGoiMon.Padding = new Padding(20, 0, 0, 0);
-            btnGoiMon.Size = new Size(220, 46);
+            btnGoiMon.Size = new Size(220, 64);
             btnGoiMon.TabIndex = 5;
             btnGoiMon.Text = "Gọi món và thanh toán";
             btnGoiMon.TextAlign = ContentAlignment.MiddleLeft;
@@ -167,7 +167,7 @@
             // lblLogo
             // 
             lblLogo.Dock = DockStyle.Top;
-            lblLogo.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblLogo.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblLogo.ForeColor = Color.FromArgb(243, 156, 74);
             lblLogo.Location = new Point(0, 0);
             lblLogo.Name = "lblLogo";
