@@ -6,7 +6,7 @@
 
 | Thành viên | Họ và tên | Mã sinh viên | Lớp / Khóa | Phụ trách |
 |---|---|---|---|---|
-| Người A | *[Điền họ tên]* | *[Điền MSV]* | *[Điền lớp]* | Đăng nhập, Tổng quan + Báo cáo, Nhân viên |
+| Người A | Nguyễn Đức Anh | 24810320288 | D19QTANM1 | Đăng nhập, Tổng quan + Báo cáo, Nhân viên |
 | Người B | La Nhật Nam | 24810320300 | D19QTANM1 | Đặt bàn, Gọi món – Thanh toán, Kho – Thực đơn |
 
 - **Link Repository:** https://github.com/namln-create/Dawn-Winery
