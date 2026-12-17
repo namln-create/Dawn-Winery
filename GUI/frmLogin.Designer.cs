@@ -35,8 +35,6 @@
             btnExit = new Button();
             btnLogin = new Button();
             chkShow = new CheckBox();
-            cboRole = new ComboBox();
-            lblRole = new Label();
             txtPass = new TextBox();
             lblPass = new Label();
             txtUser = new TextBox();
@@ -84,8 +82,6 @@
             pnlRight.Controls.Add(btnExit);
             pnlRight.Controls.Add(btnLogin);
             pnlRight.Controls.Add(chkShow);
-            pnlRight.Controls.Add(cboRole);
-            pnlRight.Controls.Add(lblRole);
             pnlRight.Controls.Add(txtPass);
             pnlRight.Controls.Add(lblPass);
             pnlRight.Controls.Add(txtUser);
@@ -103,7 +99,7 @@
             btnExit.FlatAppearance.BorderSize = 0;
             btnExit.FlatStyle = FlatStyle.Flat;
             btnExit.ForeColor = Color.FromArgb(92, 26, 43);
-            btnExit.Location = new Point(167, 486);
+            btnExit.Location = new Point(163, 421);
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(148, 40);
             btnExit.TabIndex = 9;
@@ -119,7 +115,7 @@
             btnLogin.FlatStyle = FlatStyle.Flat;
             btnLogin.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogin.ForeColor = Color.FromArgb(40, 20, 20);
-            btnLogin.Location = new Point(60, 430);
+            btnLogin.Location = new Point(60, 346);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(373, 50);
             btnLogin.TabIndex = 8;
@@ -131,35 +127,13 @@
             // 
             chkShow.AutoSize = true;
             chkShow.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            chkShow.Location = new Point(60, 392);
+            chkShow.Location = new Point(60, 302);
             chkShow.Name = "chkShow";
             chkShow.Size = new Size(149, 29);
             chkShow.TabIndex = 7;
             chkShow.Text = "Hiện mật khẩu";
             chkShow.UseVisualStyleBackColor = true;
             chkShow.CheckedChanged += chkShow_CheckedChanged;
-            // 
-            // cboRole
-            // 
-            cboRole.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboRole.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cboRole.ForeColor = SystemColors.WindowText;
-            cboRole.FormattingEnabled = true;
-            cboRole.Items.AddRange(new object[] { "Quản lý", "Thu Ngân", "Phục vụ" });
-            cboRole.Location = new Point(60, 338);
-            cboRole.Name = "cboRole";
-            cboRole.Size = new Size(334, 36);
-            cboRole.TabIndex = 6;
-            // 
-            // lblRole
-            // 
-            lblRole.AutoSize = true;
-            lblRole.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblRole.Location = new Point(60, 310);
-            lblRole.Name = "lblRole";
-            lblRole.Size = new Size(63, 25);
-            lblRole.TabIndex = 5;
-            lblRole.Text = "Vai trò";
             // 
             // txtPass
             // 
@@ -241,8 +215,6 @@
         private Label lblUser;
         private TextBox txtPass;
         private Label lblPass;
-        private ComboBox cboRole;
-        private Label lblRole;
         private CheckBox chkShow;
         private Button btnLogin;
         private Button btnExit;

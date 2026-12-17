@@ -1,16 +1,20 @@
 ﻿using System.Data;
 using System.Globalization;
 using System.Reflection;
+using DawnWinery.BUS;
+using DawnWinery.DTO;
 
 namespace WinFormsApp1;
 
 public partial class frmTongQuan : Form
 {
-    private readonly CultureInfo vi = new CultureInfo("vi-VN");
+    private readonly CultureInfo vi = new("vi-VN");
+    private readonly BaoCaoBUS baoCao = new();
+    private readonly BanBUS banBus = new();
 
-    // Dữ liệu mẫu cho biểu đồ (đơn vị: triệu đồng)
-    private readonly string[] nhan = { "T2", "T3", "T4", "T5", "T6", "T7", "CN" };
-    private readonly double[] doanhThu = { 8.5, 10.2, 6.1, 12.0, 9.4, 14.0, 12.48 };
+    // Dữ liệu biểu đồ (triệu đồng), nạp từ CSDL trong NapDuLieu()
+    private string[] nhan = Array.Empty<string>();
+    private double[] doanhThu = Array.Empty<double>();
 
     public frmTongQuan()
     {
@@ -18,41 +22,66 @@ public partial class frmTongQuan : Form
 
         Theme.StyleGrid(dgvDonGanDay);
 
-        // Chống nhấp nháy khi vẽ biểu đồ
         typeof(Panel).GetProperty("DoubleBuffered",
             BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(pnlChart, true);
-
-        // Nối sự kiện vẽ biểu đồ
         pnlChart.Paint += pnlChart_Paint;
         pnlChart.Resize += (_, _) => pnlChart.Invalidate();
 
         lblHello.Text = $"Xin chào, {Session.FullName} · {DateTime.Today.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)}";
-
         dtpTu.Value = DateTime.Today.AddDays(-6);
         dtpDen.Value = DateTime.Today;
 
-        LoadThongKe();
-        LoadDonGanDay();
+        // Nạp trong Load (không nạp trong constructor) để Design view không bị lỗi kết nối CSDL
+        Load += (_, _) => NapDuLieu();
     }
 
-    // 4 thẻ thống kê (dữ liệu mẫu)
+    private void NapDuLieu()
+    {
+        try
+        {
+            LoadThongKe();
+            LoadBieuDo();
+            LoadDonGanDay();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Không tải được số liệu tổng quan: " + ex.Message, "Dawn",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    // 4 thẻ thống kê
     private void LoadThongKe()
     {
-        decimal doanhThuHomNay = 12480000;
-        int banDung = 9, tongBan = 24;
-        int donCho = 4;
-        int ruouSapHet = 6;
+        var homNay = DateTime.Today;
+        var dsBan = banBus.LayTatCa();
 
-        lblDoanhThu.Text = doanhThuHomNay.ToString("N0", vi) + " đ";
-        lblBanDung.Text = $"{banDung}/{tongBan}";
-        lblDonCho.Text = donCho.ToString();
-        lblRuouSapHet.Text = ruouSapHet.ToString();
-
-        // Sau này lấy từ database, ví dụ:
-        // ruouSapHet = (int)DB.Scalar("SELECT COUNT(*) FROM Ruou WHERE Ton <= 5");
+        lblDoanhThu.Text = baoCao.TongHop(homNay, homNay).TongDoanhThu.ToString("N0", vi) + " đ";
+        lblBanDung.Text = $"{dsBan.Count(b => b.TrangThai == BanDTO.DangDung)}/{dsBan.Count}";
+        lblDonCho.Text = baoCao.SoDonCho().ToString();
+        lblRuouSapHet.Text = baoCao.SanPhamSapHet().Count.ToString();
     }
 
-    // Bảng đơn gần đây (dữ liệu mẫu)
+    // Biểu đồ 7 ngày gần nhất (ngày không có đơn = 0)
+    private void LoadBieuDo()
+    {
+        var den = DateTime.Today;
+        var tu = den.AddDays(-6);
+        var theoNgay = baoCao.DoanhThuTheoNgay(tu, den)
+                             .ToDictionary(x => x.Ngay.Date, x => x.DoanhThu);
+
+        nhan = new string[7];
+        doanhThu = new double[7];
+        for (int i = 0; i < 7; i++)
+        {
+            var ngay = tu.AddDays(i);
+            nhan[i] = ngay.DayOfWeek == DayOfWeek.Sunday ? "CN" : "T" + ((int)ngay.DayOfWeek + 1);
+            doanhThu[i] = theoNgay.TryGetValue(ngay, out var tien) ? (double)tien / 1_000_000 : 0;
+        }
+        pnlChart.Invalidate();
+    }
+
+    // Bảng đơn gần đây: 4 hóa đơn đã thanh toán mới nhất trong 7 ngày
     private void LoadDonGanDay()
     {
         var dt = new DataTable();
@@ -61,26 +90,23 @@ public partial class frmTongQuan : Form
         dt.Columns.Add("TongTien", typeof(decimal));
         dt.Columns.Add("Gio", typeof(string));
 
-        dt.Rows.Add("HD0142", "B03", 1850000m, "20:15");
-        dt.Rows.Add("HD0141", "B07", 720000m, "19:40");
-        dt.Rows.Add("HD0140", "VIP1", 4200000m, "19:05");
-        dt.Rows.Add("HD0139", "B01", 560000m, "18:30");
+        foreach (var h in baoCao.LayHoaDon(DateTime.Today.AddDays(-6), DateTime.Today).Take(4))
+            dt.Rows.Add(h.MaDon, h.MaBan, h.TongTien, h.NgayLap.ToString("dd/MM HH:mm"));
 
         dgvDonGanDay.DataSource = dt;
+        dgvDonGanDay.Columns["MaDon"]!.HeaderText = "Mã đơn";
+        dgvDonGanDay.Columns["Ban"]!.HeaderText = "Bàn";
+        dgvDonGanDay.Columns["TongTien"]!.HeaderText = "Tổng tiền";
+        dgvDonGanDay.Columns["Gio"]!.HeaderText = "Giờ";
 
-        dgvDonGanDay.Columns["MaDon"].HeaderText = "Mã đơn";
-        dgvDonGanDay.Columns["Ban"].HeaderText = "Bàn";
-        dgvDonGanDay.Columns["TongTien"].HeaderText = "Tổng tiền";
-        dgvDonGanDay.Columns["Gio"].HeaderText = "Giờ";
-
-        var colTien = dgvDonGanDay.Columns["TongTien"];
+        var colTien = dgvDonGanDay.Columns["TongTien"]!;
         colTien.DefaultCellStyle.Format = "N0";
         colTien.DefaultCellStyle.FormatProvider = vi;
         colTien.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
     }
 
     // Vẽ biểu đồ cột
-    private void pnlChart_Paint(object sender, PaintEventArgs e)
+    private void pnlChart_Paint(object? sender, PaintEventArgs e)
     {
         var g = e.Graphics;
 
@@ -90,8 +116,11 @@ public partial class frmTongQuan : Form
             pnlChart.Height - top - bottom);
         if (area.Width <= 0 || area.Height <= 0) return;
 
-        double max = doanhThu.Max();
         int n = doanhThu.Length;
+        if (n == 0) return;                // chưa có dữ liệu thì không vẽ
+
+        double max = doanhThu.Max();
+        if (max <= 0) max = 1;             // cả tuần doanh thu 0 thì tránh chia cho 0
         float slot = area.Width / (float)n;
         float barW = slot * 0.6f;
 
@@ -120,8 +149,8 @@ public partial class frmTongQuan : Form
             return;
         }
 
-        // TODO: truy vấn doanh thu theo khoảng ngày từ database rồi cập nhật
-        // mảng doanhThu / nhan, sau đó gọi pnlChart.Invalidate();
-        MessageBox.Show($"Báo cáo từ {dtpTu.Value:dd/MM/yyyy} đến {dtpDen.Value:dd/MM/yyyy}", "Dawn");
+        using var f = new frmBaoCao(dtpTu.Value.Date, dtpDen.Value.Date);
+        f.StartPosition = FormStartPosition.CenterScreen;
+        f.ShowDialog();
     }
 }
