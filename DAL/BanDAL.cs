@@ -10,9 +10,19 @@ public class BanDAL
     public List<BanDTO> LayTatCa(string? khuVuc = null)
     {
         var dt = ExecuteQuery(@"
-            SELECT MaBan, KhuVuc, SoGhe, TrangThai FROM Ban
-            WHERE @kv IS NULL OR KhuVuc = @kv
-            ORDER BY CASE WHEN MaBan LIKE 'VIP%' THEN 1 ELSE 0 END, MaBan",
+            SELECT b.MaBan, b.KhuVuc, b.SoGhe,
+                   CASE
+                       WHEN b.TrangThai = N'Đang dùng'
+                         OR EXISTS (SELECT 1 FROM HoaDon h WHERE h.MaBan = b.MaBan AND h.TrangThai = N'Chờ thanh toán')
+                           THEN N'Đang dùng'
+                       WHEN EXISTS (SELECT 1 FROM DatBan d WHERE d.MaBan = b.MaBan AND d.TrangThai = N'Đã đặt'
+                                    AND CAST(d.ThoiGian AS DATE) = CAST(GETDATE() AS DATE))
+                           THEN N'Đã đặt'
+                       ELSE N'Trống'
+                   END AS TrangThai   -- tính theo ngày hôm nay mỗi lần đọc, không phụ thuộc giá trị cũ trong cột
+            FROM Ban b
+            WHERE @kv IS NULL OR b.KhuVuc = @kv
+            ORDER BY CASE WHEN b.MaBan LIKE 'VIP%' THEN 1 ELSE 0 END, b.MaBan",
             P("@kv", SqlDbType.NVarChar, khuVuc, 30));
         return dt.AsEnumerable().Select(r => new BanDTO
         {

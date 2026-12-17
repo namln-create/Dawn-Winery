@@ -124,7 +124,7 @@ public partial class frmGoiMon : Form
         catch (Exception ex) { MessageBox.Show("Không tải được thực đơn: " + ex.Message); return; }
 
         flpThucDon.SuspendLayout();
-        foreach (Control c in flpThucDon.Controls) c.Dispose();
+        foreach (var c in flpThucDon.Controls.Cast<Control>().ToList()) c.Dispose();
         flpThucDon.Controls.Clear();
         foreach (var sp in ds) flpThucDon.Controls.Add(TaoThe(sp));
         flpThucDon.ResumeLayout();

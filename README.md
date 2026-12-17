@@ -1,12 +1,12 @@
 # DAWN – PHẦN MỀM QUẢN LÝ TỬU TRANG (C# WinForms · 3-Tier · SQL Server)
 
-> README đang được viết dần theo tiến độ. Phần ảnh chụp màn hình sẽ bổ sung khi các màn hình hoàn thiện.
+> Phần ảnh chụp màn hình (Mục 2) sẽ bổ sung sau.
 
 ## MỤC 1: THÔNG TIN SINH VIÊN
 
 | Thành viên | Họ và tên | Mã sinh viên | Lớp / Khóa | Phụ trách |
 |---|---|---|---|---|
-| Người A | *[Điền họ tên]* | *[Điền MSV]* | *[Điền lớp]* | Đăng nhập, Tổng quan + Báo cáo, Nhân viên |
+| Người A | Nguyễn Đức Anh | 24810320288 | D19QTANM1 | Đăng nhập, Tổng quan + Báo cáo, Nhân viên |
 | Người B | La Nhật Nam | 24810320300 | D19QTANM1 | Đặt bàn, Gọi món – Thanh toán, Kho – Thực đơn |
 
 - **Link Repository:** https://github.com/namln-create/Dawn-Winery
@@ -45,20 +45,17 @@
 Dawn-Winery/
 ├── Database/
 │   └── ScriptDB.sql          # Tạo CSDL DawnWinery, bảng, ràng buộc và dữ liệu mẫu
-├── DawnWinery/
-│   ├── DTO/                  # Data Transfer Object
-│   ├── DAL/                  # Data Access Layer – truy vấn ADO.NET (SqlParameter, SqlTransaction)
-│   ├── BUS/                  # Business Logic Layer – kiểm tra dữ liệu, quy tắc nghiệp vụ
-│   ├── GUI/                  # Form WinForms (Presentation Layer)
-│   ├── App.config            # Chuỗi kết nối
-│   └── Program.cs
-├── images/                   # Ảnh chụp màn hình cho README
+├── DTO/                      # Data Transfer Object
+├── DAL/                      # Data Access Layer – truy vấn ADO.NET (SqlParameter, SqlTransaction)
+├── BUS/                      # Business Logic Layer – kiểm tra dữ liệu, quy tắc nghiệp vụ
+├── GUI/                      # Form WinForms (Presentation Layer), App.config (chuỗi kết nối), Program.cs
+├── images/                   # Ảnh chụp màn hình cho README (sẽ bổ sung)
 ├── README.md
-└── DawnWinery.sln
+└── DawnWinery.slnx           # Solution gồm 4 project: DTO, DAL, BUS, GUI
 ```
 
 Quy tắc giữa các tầng:
-- GUI chỉ gọi BUS.
+- GUI chỉ gọi BUS để lấy và ghi dữ liệu (GUI chỉ dùng thêm kiểu `TransactionRollbackException` của DAL để hiển thị thông báo khi giao dịch bị Rollback).
 - BUS gọi DAL.
 - **Chỉ DAL chứa câu lệnh SQL.**
 - Dữ liệu truyền giữa các tầng bằng DTO.
@@ -67,12 +64,13 @@ Quy tắc giữa các tầng:
 
 ## MỤC 5: CÀI ĐẶT VÀ CHẠY
 
-1. Mở SQL Server Management Studio và chạy file `Database/ScriptDB.sql`. Hoặc chạy bằng dòng lệnh:
+1. Mở SQL Server Management Studio và chạy file `Database/ScriptDB.sql` (script xóa và tạo lại CSDL `DawnWinery`). Hoặc chạy bằng dòng lệnh:
    ```
    sqlcmd -S . -E -C -f 65001 -i Database\ScriptDB.sql
    ```
-2. Nếu SQL Server trên máy không phải instance mặc định, sửa `Data Source` trong `DawnWinery/App.config`. Ví dụ: `.\SQLEXPRESS`.
-3. Mở `DawnWinery.sln` bằng Visual Studio 2022 rồi nhấn F5 (cần .NET 10 SDK).
+2. Nếu SQL Server trên máy không phải instance mặc định, sửa `Data Source` trong `GUI/App.config`. Ví dụ: `.\SQLEXPRESS`.
+3. Mở `DawnWinery.slnx` bằng Visual Studio 2026 (cần .NET 10 SDK).
+4. Trong Solution Explorer, chuột phải project **GUI** → **Set as Startup Project**, rồi nhấn F5. Chỉ GUI là ứng dụng chạy được, ba project còn lại là thư viện.
 
 **Tài khoản mẫu** (mật khẩu đều là `123456`, lưu trong CSDL dạng băm SHA-256):
 
@@ -121,6 +119,6 @@ Dữ liệu mẫu gồm:
 |---|---|---|
 | Cấu trúc 3-Tier, `ScriptDB.sql` | Chung | Đã có |
 | DTO / DAL / BUS: Kho, Bàn, Đặt bàn, Hóa đơn | B | Đã có |
-| Giao diện Kho, Nhập kho, Gọi món, Đặt bàn | B | Đang làm |
-| Đăng nhập, Tổng quan, Báo cáo, Nhân viên | A | Đang làm |
+| Giao diện Kho, Nhập kho, Gọi món, Đặt bàn | B | Đã có |
+| Đăng nhập, Tổng quan, Báo cáo, Nhân viên | A | Đã có |
 | Ảnh chụp màn hình | Chung | Chưa có |

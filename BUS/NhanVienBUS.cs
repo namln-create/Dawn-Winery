@@ -34,12 +34,24 @@ public class NhanVienBUS
     /// Sửa nhân viên. Mật khẩu để trống = giữ nguyên mật khẩu cũ.
     /// Tên đăng nhập để trống = nhân viên không có tài khoản (tài khoản cũ nếu có sẽ bị xóa).
     /// </summary>
-    public void Sua(NhanVienDTO nv, string matKhau)
+    public void Sua(NhanVienDTO nv, string matKhau, string maNVDangNhap)
     {
         if (string.IsNullOrWhiteSpace(nv.MaNV))
             throw new ArgumentException("Hãy chọn một nhân viên trong danh sách để sửa.");
         var cu = dal.LayTheoMa(nv.MaNV) ?? throw new ArgumentException("Không tìm thấy nhân viên (có thể đã bị xóa).");
         KiemTra(nv);
+
+        // Người đang đăng nhập không được tự khóa mình (nếu không có thể không còn ai là Quản lý).
+        if (nv.MaNV == maNVDangNhap)
+        {
+            if (nv.TrangThai != NhanVienDTO.DangLam)
+                throw new ArgumentException("Không thể chuyển chính tài khoản đang đăng nhập sang Nghỉ việc.");
+            if (nv.ChucVu != cu.ChucVu)
+                throw new ArgumentException("Không thể tự đổi chức vụ của chính mình. Hãy nhờ một quản lý khác thực hiện.");
+            if (string.IsNullOrWhiteSpace(nv.TenDangNhap))
+                throw new ArgumentException("Không thể xóa tài khoản của chính người đang đăng nhập.");
+        }
+
         var tk = TaoTaiKhoan(nv, matKhau, daCoTaiKhoan: cu.TenDangNhap != null);
         dal.Sua(nv, tk);
     }

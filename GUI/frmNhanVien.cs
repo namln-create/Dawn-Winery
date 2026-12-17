@@ -17,6 +17,7 @@ public partial class frmNhanVien : Form
         InitializeComponent();
         CauHinhGiaoDien();
         Theme.StyleGrid(dgvNhanVien);
+        dgvNhanVien.ColumnHeadersHeight = 50;
         TaoCot();
 
         cboChucVu.Items.AddRange(NhanVienBUS.DsChucVu);
@@ -246,7 +247,7 @@ public partial class frmNhanVien : Form
             return;
 
         var nv = DocForm();
-        if (!ThucHien(() => bus.Sua(nv, txtMatKhau.Text))) return;
+        if (!ThucHien(() => bus.Sua(nv, txtMatKhau.Text, Session.MaNV))) return;
 
         NapDuLieu(nv.MaNV);
         MessageBox.Show("Đã cập nhật thông tin nhân viên.", "Dawn", MessageBoxButtons.OK, MessageBoxIcon.Information);

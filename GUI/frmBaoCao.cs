@@ -12,6 +12,8 @@ public partial class frmBaoCao : Form
     private readonly CultureInfo vi = new("vi-VN");
     private readonly DateTime tuBanDau, denBanDau;
 
+    private readonly ToolTip tipBanChay = new();
+
     public frmBaoCao() : this(DateTime.Today.AddDays(-6), DateTime.Today) { }
 
     public frmBaoCao(DateTime tu, DateTime den)
@@ -21,14 +23,45 @@ public partial class frmBaoCao : Form
         denBanDau = den;
     }
 
+    private void SapXepThe()
+    {
+        const int le = 24, khe = 12;
+        double[] tiLe = { 1.1, 0.65, 1.0, 1.75 };
+        var the = new[] { pnlThe1, pnlThe2, pnlThe3, pnlThe4 };
+
+        int rongCoThe = Math.Max(pnlThe.ClientSize.Width - 2 * le - khe * (the.Length - 1), 4 * 120);
+        double tong = tiLe.Sum();
+        int x = le;
+        for (int i = 0; i < the.Length; i++)
+        {
+            int w = i == the.Length - 1 ? le + rongCoThe + khe * (the.Length - 1) - x
+                                        : (int)(rongCoThe * tiLe[i] / tong);
+            the[i].SetBounds(x, the[i].Top, w, the[i].Height);
+            x += w + khe;
+        }
+        lblBanChay.Width = Math.Max(pnlThe4.Width - 24, 50);
+    }
+
     private void frmBaoCao_Load(object sender, EventArgs e)
     {
         BackColor = Theme.Cream;
         Theme.StyleGrid(dgvBaoCao);
+        dgvBaoCao.ColumnHeadersHeight = 50;
         dgvBaoCao.AutoGenerateColumns = false;
         dgvBaoCao.CellFormatting += dgvBaoCao_CellFormatting;
 
         lblTenBanChay.Text = "Món bán chạy nhất";
+
+        // Tên món có thể dài: nhãn nằm trong thẻ, quá rộng thì cắt bằng "…" (rê chuột xem đủ tên)
+        lblBanChay.AutoSize = false;
+        lblBanChay.AutoEllipsis = true;
+        lblBanChay.Font = new Font(lblBanChay.Font.FontFamily, 13F, FontStyle.Bold);
+        lblBanChay.Height = 38;
+        lblBanChay.TextAlign = ContentAlignment.MiddleLeft;
+
+        // 4 thẻ tự co giãn theo chiều rộng form (thẻ "Món bán chạy nhất" rộng nhất)
+        pnlThe.Resize += (_, _) => SapXepThe();
+        SapXepThe();
 
         dtpTuNgay.Value = tuBanDau;
         dtpDenNgay.Value = denBanDau;
@@ -57,6 +90,8 @@ public partial class frmBaoCao : Form
             lblSoDon.Text = th.SoDon.ToString();
             lblTrungBinh.Text = th.TrungBinh.ToString("N0", vi) + " đ";
             lblBanChay.Text = th.MonBanChay;
+            tipBanChay.SetToolTip(lblBanChay, th.MonBanChay);
+            tipBanChay.SetToolTip(pnlThe4, th.MonBanChay);
 
             // Bảng chi tiết theo loại báo cáo
             dgvBaoCao.DataSource = null;
