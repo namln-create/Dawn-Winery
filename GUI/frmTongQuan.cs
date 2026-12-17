@@ -120,8 +120,8 @@ public partial class frmTongQuan : Form
             return;
         }
 
-        // TODO: truy vấn doanh thu theo khoảng ngày từ database rồi cập nhật
-        // mảng doanhThu / nhan, sau đó gọi pnlChart.Invalidate();
-        MessageBox.Show($"Báo cáo từ {dtpTu.Value:dd/MM/yyyy} đến {dtpDen.Value:dd/MM/yyyy}", "Dawn");
+        using var f = new frmBaoCao(dtpTu.Value.Date, dtpDen.Value.Date);
+        f.StartPosition = FormStartPosition.CenterScreen;
+        f.ShowDialog();
     }
 }
