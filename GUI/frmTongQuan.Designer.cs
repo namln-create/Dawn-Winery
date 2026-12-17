@@ -305,7 +305,7 @@
             tlpBottom.RowCount = 1;
             tlpBottom.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlpBottom.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tlpBottom.Size = new Size(1020, 500);
+            tlpBottom.Size = new Size(1020, 453);
             tlpBottom.TabIndex = 5;
             // 
             // pnlChart
