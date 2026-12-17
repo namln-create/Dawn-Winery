@@ -1,7 +1,5 @@
 # DAWN – PHẦN MỀM QUẢN LÝ TỬU TRANG (C# WinForms · 3-Tier · SQL Server)
 
-> Phần ảnh chụp màn hình (Mục 2) sẽ bổ sung sau.
-
 ## MỤC 1: THÔNG TIN SINH VIÊN
 
 | Thành viên | Họ và tên | Mã sinh viên | Lớp / Khóa | Phụ trách |
@@ -15,13 +13,29 @@
 
 ## MỤC 2: HÌNH ẢNH KẾT QUẢ CÁC MÀN HÌNH CHỨC NĂNG
 
-> *(Chưa có ảnh – sẽ chèn khi chụp từ ứng dụng chạy thực tế, đặt trong thư mục `images/`)*
+> Ảnh chụp từ ứng dụng đang chạy, lưu trong thư mục `images/`.
 
-1. **Màn hình Chính / Tổng quan hệ thống** – `images/01_main_screen.png`
-2. **Màn hình Quản lý Danh mục (CRUD – Thêm/Sửa/Xóa)**: Kho và thực đơn – `images/02_crud_screen.png`
-3. **Màn hình Thực thi Nghiệp vụ chính**: Gọi món và thanh toán – `images/03_transaction_screen.png`
-4. **Màn hình Báo cáo – Thống kê** – `images/04_report_screen.png`
-5. **Minh họa An toàn Dữ liệu** (chống SQL Injection ở Đăng nhập, Transaction Rollback khi thanh toán) – `images/05_error_handling.png`
+### 1. Màn hình Chính / Tổng quan hệ thống
+
+![Màn hình Tổng quan](images/01_main_screen.png)
+
+### 2. Màn hình Quản lý Danh mục (CRUD – Thêm/Sửa/Xóa): Kho và thực đơn
+
+![Màn hình Kho và thực đơn](images/02_crud_screen.png)
+
+### 3. Màn hình Thực thi Nghiệp vụ chính: Gọi món và thanh toán
+
+![Màn hình Gọi món và thanh toán](images/03_transaction_screen.png)
+
+### 4. Màn hình Báo cáo – Thống kê
+
+![Màn hình Báo cáo](images/04_report_screen.png)
+
+### 5. Minh họa An toàn Dữ liệu: chống SQL Injection ở Đăng nhập
+
+Nhập tên đăng nhập `admin' OR '1'='1' --` bị từ chối vì mọi truy vấn dùng `SqlParameter`. Cơ chế Transaction Rollback khi thanh toán được mô tả ở Mục 7.
+
+![Đăng nhập bằng chuỗi SQL Injection bị từ chối](images/05_error_handling.png)
 
 ---
 
@@ -121,4 +135,4 @@ Dữ liệu mẫu gồm:
 | DTO / DAL / BUS: Kho, Bàn, Đặt bàn, Hóa đơn | B | Đã có |
 | Giao diện Kho, Nhập kho, Gọi món, Đặt bàn | B | Đã có |
 | Đăng nhập, Tổng quan, Báo cáo, Nhân viên | A | Đã có |
-| Ảnh chụp màn hình | Chung | Chưa có |
+| Ảnh chụp màn hình | Chung | Đã có |
