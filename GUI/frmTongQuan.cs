@@ -59,7 +59,7 @@ public partial class frmTongQuan : Form
         lblDoanhThu.Text = baoCao.TongHop(homNay, homNay).TongDoanhThu.ToString("N0", vi) + " đ";
         lblBanDung.Text = $"{dsBan.Count(b => b.TrangThai == BanDTO.DangDung)}/{dsBan.Count}";
         lblDonCho.Text = baoCao.SoDonCho().ToString();
-        lblRuouSapHet.Text = baoCao.SanPhamSapHet().Count.ToString();
+        lblRuouSapHet.Text = baoCao.SanPhamSapHet().Count(s => s.Nhom is "Rượu vang" or "Rượu mạnh").ToString();
     }
 
     // Biểu đồ 7 ngày gần nhất (ngày không có đơn = 0)

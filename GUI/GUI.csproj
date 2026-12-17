@@ -12,6 +12,11 @@
     <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
   </ItemGroup>
 
+  <!-- Ảnh minh họa sản phẩm: chép ra thư mục chạy (bin\...\Images) để chương trình đọc được -->
+  <ItemGroup>
+    <None Update="Images\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\BUS\BUS.csproj" />
     <ProjectReference Include="..\DTO\DTO.csproj" />

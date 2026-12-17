@@ -58,7 +58,7 @@ public class BaoCaoBUS
         {
             SoDon = soDon,
             TongDoanhThu = tong,
-            MonBanChay = top == null ? "-" : $"{top.TenSP} ({top.SoLuong})"
+            MonBanChay = top == null ? "-" : top.TenSP
         };
     }
 

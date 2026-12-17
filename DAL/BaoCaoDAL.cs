@@ -59,14 +59,15 @@ public class BaoCaoDAL
     {
         var dt = ExecuteQuery($@"
             SELECT TOP (@top) s.MaSP, s.TenSP, l.TenLoai,
-                   SUM(c.SoLuong) AS SoLuong, SUM(c.SoLuong * c.DonGia) AS DoanhSo
+                   SUM(c.SoLuong) AS SoLuong,
+                   SUM(c.SoLuong * c.DonGia * (100 - h.GiamGia) / 100) AS DoanhSo   -- đã trừ giảm giá hóa đơn
             FROM ChiTietHoaDon c
             JOIN HoaDon h ON h.MaHD = c.MaHD
             JOIN SanPham s ON s.MaSP = c.MaSP
             JOIN LoaiSanPham l ON l.MaLoai = s.MaLoai
             WHERE h.TrangThai = {DaThanhToan} AND h.NgayLap >= @tu AND h.NgayLap < @den
             GROUP BY s.MaSP, s.TenSP, l.TenLoai
-            ORDER BY SUM(c.SoLuong) DESC, SUM(c.SoLuong * c.DonGia) DESC",
+            ORDER BY SUM(c.SoLuong) DESC, SUM(c.SoLuong * c.DonGia * (100 - h.GiamGia) / 100) DESC",
             P("@top", SqlDbType.Int, top),
             P("@tu", SqlDbType.DateTime, tu),
             P("@den", SqlDbType.DateTime, denKhongBao));
@@ -77,7 +78,7 @@ public class BaoCaoDAL
             TenSP = (string)r["TenSP"],
             TenLoai = (string)r["TenLoai"],
             SoLuong = Convert.ToInt32(r["SoLuong"]),
-            DoanhSo = (decimal)r["DoanhSo"]
+            DoanhSo = Convert.ToDecimal(r["DoanhSo"])
         }).ToList();
     }
 

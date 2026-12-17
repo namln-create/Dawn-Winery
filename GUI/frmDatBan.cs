@@ -78,7 +78,7 @@ public partial class frmDatBan : Form
     private void VeSoDo()
     {
         flpBan.SuspendLayout();
-        foreach (Control c in flpBan.Controls) c.Dispose();
+        foreach (var c in flpBan.Controls.Cast<Control>().ToList()) c.Dispose();
         flpBan.Controls.Clear();
         foreach (var b in dsBan.Where(b => KhuVucLoc == null || b.KhuVuc == KhuVucLoc))
         {

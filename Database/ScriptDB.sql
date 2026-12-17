@@ -190,6 +190,27 @@ INSERT INTO SanPham (MaSP, TenSP, MaLoai, XuatXu, NamSX, DoCon, GiaNhap, GiaBan,
 ('D002', N'Nước ép cam',            11, NULL, NULL, NULL, 20000,  55000,  40),
 ('D003', N'Mocktail Dawn',          11, NULL, NULL, NULL, 30000,  85000,  35);
 
+-- Ảnh minh họa sản phẩm (file nằm trong GUI/Images, được chép ra thư mục chạy khi build)
+UPDATE SanPham SET HinhAnh = N'Images\R001.jpg' WHERE MaSP = 'R001';
+UPDATE SanPham SET HinhAnh = N'Images\R002.jpg' WHERE MaSP = 'R002';
+UPDATE SanPham SET HinhAnh = N'Images\R003.jpg' WHERE MaSP = 'R003';
+UPDATE SanPham SET HinhAnh = N'Images\R004.jpg' WHERE MaSP = 'R004';
+UPDATE SanPham SET HinhAnh = N'Images\R005.jpg' WHERE MaSP = 'R005';
+UPDATE SanPham SET HinhAnh = N'Images\R006.jpg' WHERE MaSP = 'R006';
+UPDATE SanPham SET HinhAnh = N'Images\R007.jpg' WHERE MaSP = 'R007';
+UPDATE SanPham SET HinhAnh = N'Images\R008.jpg' WHERE MaSP = 'R008';
+UPDATE SanPham SET HinhAnh = N'Images\R009.jpg' WHERE MaSP = 'R009';
+UPDATE SanPham SET HinhAnh = N'Images\R010.jpg' WHERE MaSP = 'R010';
+UPDATE SanPham SET HinhAnh = N'Images\R011.jpg' WHERE MaSP = 'R011';
+UPDATE SanPham SET HinhAnh = N'Images\R012.jpg' WHERE MaSP = 'R012';
+UPDATE SanPham SET HinhAnh = N'Images\M001.jpg' WHERE MaSP = 'M001';
+UPDATE SanPham SET HinhAnh = N'Images\M002.jpg' WHERE MaSP = 'M002';
+UPDATE SanPham SET HinhAnh = N'Images\M003.jpg' WHERE MaSP = 'M003';
+UPDATE SanPham SET HinhAnh = N'Images\M004.jpg' WHERE MaSP = 'M004';
+UPDATE SanPham SET HinhAnh = N'Images\D001.jpg' WHERE MaSP = 'D001';
+UPDATE SanPham SET HinhAnh = N'Images\D002.jpg' WHERE MaSP = 'D002';
+UPDATE SanPham SET HinhAnh = N'Images\D003.jpg' WHERE MaSP = 'D003';
+
 INSERT INTO Ban (MaBan, KhuVuc, SoGhe) VALUES
 ('B01', N'Sảnh chính', 2), ('B02', N'Sảnh chính', 4), ('B03', N'Sảnh chính', 4),
 ('B04', N'Sảnh chính', 4), ('B05', N'Sảnh chính', 6), ('B06', N'Sảnh chính', 6),
