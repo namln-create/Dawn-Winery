@@ -61,4 +61,6 @@ public class BaoCaoBUS
             MonBanChay = top == null ? "-" : $"{top.TenSP} ({top.SoLuong})"
         };
     }
+
+    public int SoDonCho() => dal.DemDonCho();
 }

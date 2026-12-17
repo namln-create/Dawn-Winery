@@ -1,3 +1,5 @@
+using DawnWinery.BUS;
+
 namespace WinFormsApp1;
 
 public partial class frmLogin : Form
@@ -5,7 +7,6 @@ public partial class frmLogin : Form
     public frmLogin()
     {
         InitializeComponent();
-        cboRole.SelectedIndex = 0;
         AcceptButton = btnLogin;
     }
 
@@ -19,26 +20,40 @@ public partial class frmLogin : Form
         Application.Exit();
     }
 
+    private readonly TaiKhoanBUS bus = new();
+
     private void btnLogin_Click(object sender, EventArgs e)
     {
-        if (txtUser.Text.Trim() == "" || txtPass.Text == "")
+        try
         {
-            MessageBox.Show("Vui lòng nhập đầy đủ thông tin", "Dawn");
-            return;
-        }
+            var tk = bus.DangNhap(txtUser.Text, txtPass.Text);   // null nếu sai hoặc đã nghỉ việc
+            if (tk == null)
+            {
+                MessageBox.Show("Sai tài khoản hoặc mật khẩu", "Dawn",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPass.Clear();
+                txtPass.Focus();
+                return;
+            }
 
-        if (txtUser.Text.Trim() != "admin" || txtPass.Text != "123456")
+            Session.TenDangNhap = tk.TenDangNhap;
+            Session.MaNV = tk.MaNV;        // hóa đơn, phiếu nhập sẽ ghi đúng người này
+            Session.FullName = tk.HoTen;
+            Session.Role = tk.VaiTro;      // "Quản lý" / "Thu Ngân" / "Phục vụ"
+
+            var main = new frmMain();
+            main.FormClosed += (_, _) => Close();
+            Hide();
+            main.Show();
+        }
+        catch (ArgumentException ex)       // BUS báo thiếu tên hoặc mật khẩu
         {
-            MessageBox.Show("Sai tài khoản hoặc mật khẩu", "Dawn");
-            return;
+            MessageBox.Show(ex.Message, "Dawn", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
-
-        Session.FullName = "Quản lý";
-        Session.Role = cboRole.Text;
-
-        var main = new frmMain();
-        main.FormClosed += (_, _) => Close();
-        Hide();
-        main.Show();
+        catch (Exception ex)               // thường là sai Data Source hoặc chưa chạy SQL Server
+        {
+            MessageBox.Show("Không kết nối được CSDL: " + ex.Message, "Dawn",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 }

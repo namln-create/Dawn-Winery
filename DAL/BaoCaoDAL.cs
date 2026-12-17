@@ -94,4 +94,7 @@ public class BaoCaoDAL
         var r = dt.Rows[0];
         return (Convert.ToInt32(r["SoDon"]), Convert.ToDecimal(r["Tong"]));
     }
+    /// <summary>Số đơn đang chờ thanh toán (mọi bàn).</summary>
+    public int DemDonCho() => Convert.ToInt32(ExecuteScalar(
+        "SELECT COUNT(*) FROM HoaDon WHERE TrangThai = N'Chờ thanh toán'"));
 }
